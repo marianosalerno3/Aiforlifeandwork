@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============ SEO / META ============ -->
+<title>AI Skills Guide — Learn to Use AI in Life and Work | AI For Life And Work</title>
+<meta name="description" content="A practical, no-hype PDF guide to using AI in your everyday life and business. Prompting frameworks, privacy basics, automation, AI agents, and real case studies. Instant download.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="#">
+
+<!-- Open Graph -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="AI Skills Guide — Learn to Use AI in Life and Work">
+<meta property="og:description" content="A practical, advanced guide organized by real goals and topics — prompting frameworks, privacy basics, automation, AI agents, and real-world case studies.">
+<meta property="og:image" content="img/cover.png">
+<meta property="og:site_name" content="AI For Life And Work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Skills Guide — Learn to Use AI in Life and Work">
+<meta name="twitter:description" content="A practical, advanced guide organized by real goals and topics — prompting frameworks, privacy basics, automation, AI agents, and real-world case studies.">
+<meta name="twitter:image" content="img/cover.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   ROOT VARIABLES — brand colors, fonts, spacing
+   ========================================================================== */
+:root{
+  --clarity-blue:#4B4EFC;
+  --fresh-mint:#2FE6C2;
+  --human-coral:#FF6F59;
+  --charcoal-ink:#1C1D2E;
+  --cloud-white:#FAFAFC;
+  --neutral-gray:#6B7080;
+
+  --font-heading:'Poppins', sans-serif;
+  --font-body:'Inter', sans-serif;
+
+  --max-width:1160px;
+  --radius:16px;
+  --shadow-soft:0 10px 30px rgba(28,29,46,0.08);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--charcoal-ink);
+  background:var(--cloud-white);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:var(--font-heading);
+  margin:0 0 .5em;
+  line-height:1.2;
+  color:var(--charcoal-ink);
+}
+p{ margin:0 0 1em; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 24px;
+}
+section{ padding:80px 0; }
+.section-head{ text-align:center; max-width:640px; margin:0 auto 48px; }
+.section-head h2{ font-size:clamp(1.8rem,4vw,2.4rem); }
+.section-head p{ color:var(--neutral-gray); font-size:1.05rem; }
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:var(--font-heading);
+  font-weight:600;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  border-radius:999px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn-primary{
+  background:var(--human-coral);
+  color:#fff;
+  padding:18px 36px;
+  font-size:1.05rem;
+  box-shadow:0 8px 24px rgba(255,111,89,0.35);
+}
+.btn-primary:hover{
+  background:#ff5b42;
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(255,111,89,0.45);
+}
+.btn-primary:active{ transform:translateY(0); }
+
+/* Price display */
+.price-row{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.price-old{
+  font-size:1.3rem;
+  color:var(--neutral-gray);
+  text-decoration:line-through;
+}
+.price-new{
+  font-family:var(--font-heading);
+  font-size:2.4rem;
+  font-weight:700;
+  color:var(--charcoal-ink);
+}
+.badge{
+  display:inline-block;
+  font-family:var(--font-heading);
+  font-weight:600;
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--human-coral);
+  background:rgba(255,111,89,0.12);
+  padding:6px 14px;
+  border-radius:999px;
+}
+.micro-note{
+  font-size:.85rem;
+  color:var(--neutral-gray);
+  margin-top:16px;
+}
+
+/* ==========================================================================
+   HEADER / LOGO
+   ========================================================================== */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(250,250,252,0.85);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(28,29,46,0.06);
+}
+.site-header .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:14px;
+  padding-bottom:14px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-heading);
+  font-weight:700;
+  font-size:1.05rem;
+  text-decoration:none;
+  color:var(--charcoal-ink);
+}
+.logo svg{ width:34px; height:34px; flex-shrink:0; }
+.header-cta{ padding:10px 22px; font-size:.9rem; }
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero{
+  padding:64px 0 40px;
+  overflow:hidden;
+}
+.hero .container{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:56px;
+  align-items:center;
+}
+.hero-copy .badge{ margin-bottom:18px; }
+.hero-copy h1{
+  font-size:clamp(2.4rem,6vw,3.6rem);
+  font-weight:700;
+}
+.hero-copy .subhead{
+  font-family:var(--font-heading);
+  font-weight:600;
+  font-size:1.25rem;
+  color:var(--clarity-blue);
+  margin-bottom:16px;
+}
+.hero-copy .desc{
+  font-size:1.05rem;
+  color:var(--neutral-gray);
+  max-width:520px;
+}
+.hero-cta{ margin-top:28px; }
+.hero-image{
+  position:relative;
+  display:flex;
+  justify-content:center;
+}
+.hero-image img{
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-soft);
+  width:100%;
+  max-width:380px;
+}
+
+/* ==========================================================================
+   PROBLEM SECTION — comparison columns
+   ========================================================================== */
+.compare-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.compare-card{
+  border-radius:var(--radius);
+  padding:36px 32px;
+}
+.compare-card.muted{
+  background:#F0F0F4;
+  color:var(--neutral-gray);
+}
+.compare-card.dark{
+  background:var(--charcoal-ink);
+  color:#fff;
+}
+.compare-card h3{
+  font-size:1.2rem;
+  margin-bottom:20px;
+}
+.compare-card.muted h3{ color:var(--charcoal-ink); }
+.compare-card.dark h3{ color:#fff; }
+.compare-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.compare-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:.98rem;
+}
+.compare-list .mark{
+  flex-shrink:0;
+  font-weight:700;
+}
+.compare-card.muted .mark{ color:var(--neutral-gray); }
+.compare-card.dark .mark{ color:var(--fresh-mint); }
+
+/* ==========================================================================
+   WHAT'S INSIDE — TOC cards
+   ========================================================================== */
+.toc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.toc-card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow-soft);
+  display:flex;
+  gap:18px;
+}
+.toc-num{
+  flex-shrink:0;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-heading);
+  font-weight:700;
+  color:#fff;
+  font-size:1.05rem;
+}
+.toc-card h4{ font-size:1.05rem; margin-bottom:6px; }
+.toc-card p{ color:var(--neutral-gray); font-size:.92rem; margin:0; }
+
+/* ==========================================================================
+   INSIDE PREVIEW — fanned screenshots
+   ========================================================================== */
+.preview-fan{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:380px;
+  margin-bottom:48px;
+}
+.preview-fan img{
+  position:absolute;
+  width:220px;
+  border-radius:12px;
+  box-shadow:0 16px 40px rgba(28,29,46,0.18);
+  border:6px solid #fff;
+  transition:transform .3s ease;
+}
+.preview-fan img.p1{ transform:rotate(-9deg) translateX(-120px); z-index:1; }
+.preview-fan img.p2{ transform:rotate(0deg); z-index:2; }
+.preview-fan img.p3{ transform:rotate(9deg) translateX(120px); z-index:1; }
+.preview-fan:hover img.p1{ transform:rotate(-12deg) translateX(-135px) translateY(-6px); }
+.preview-fan:hover img.p3{ transform:rotate(12deg) translateX(135px) translateY(-6px); }
+
+.preview-badges{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.pill{
+  background:#fff;
+  border:1px solid rgba(28,29,46,0.08);
+  border-radius:999px;
+  padding:10px 20px;
+  font-size:.9rem;
+  font-weight:500;
+  box-shadow:var(--shadow-soft);
+}
+
+/* ==========================================================================
+   WHO THIS IS FOR
+   ========================================================================== */
+.who-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.who-card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:var(--shadow-soft);
+}
+.who-card .icon{
+  width:48px;
+  height:48px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--clarity-blue),var(--fresh-mint));
+}
+.who-card h4{ font-size:1rem; }
+
+/* ==========================================================================
+   PRICING / FINAL CTA
+   ========================================================================== */
+.pricing-section{
+  background:var(--charcoal-ink);
+  color:#fff;
+}
+.pricing-section .section-head p{ color:rgba(255,255,255,0.65); }
+.pricing-card{
+  max-width:460px;
+  margin:0 auto;
+  background:#fff;
+  color:var(--charcoal-ink);
+  border-radius:20px;
+  padding:44px 40px;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,0.35);
+}
+.pricing-card .price-new{ color:var(--charcoal-ink); }
+.include-list{
+  list-style:none;
+  margin:0 0 32px;
+  padding:0;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.include-list li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:.98rem;
+}
+.include-list li::before{
+  content:"✓";
+  color:var(--fresh-mint);
+  font-weight:700;
+  flex-shrink:0;
+}
+.pricing-card .btn-primary{ width:100%; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer{
+  padding:56px 0 32px;
+  border-top:1px solid rgba(28,29,46,0.08);
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-bottom:32px;
+}
+.footer-brand .logo{ margin-bottom:10px; }
+.footer-brand p{ color:var(--neutral-gray); font-size:.92rem; max-width:320px; margin:0; }
+.footer-links{
+  display:flex;
+  gap:28px;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.footer-links a{
+  text-decoration:none;
+  color:var(--neutral-gray);
+  font-size:.92rem;
+}
+.footer-links a:hover{ color:var(--clarity-blue); }
+.footer-bottom{
+  color:var(--neutral-gray);
+  font-size:.82rem;
+  border-top:1px solid rgba(28,29,46,0.06);
+  padding-top:24px;
+}
+
+/* ==========================================================================
+   SCROLL ANIMATIONS
+   ========================================================================== */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width:900px){
+  .hero .container{ grid-template-columns:1fr; }
+  .hero-image{ order:-1; }
+  .compare-grid{ grid-template-columns:1fr; }
+  .toc-grid{ grid-template-columns:1fr; }
+  .who-grid{ grid-template-columns:1fr 1fr; }
+  .preview-fan{ min-height:300px; }
+  .preview-fan img{ width:150px; }
+  .preview-fan img.p1{ transform:rotate(-8deg) translateX(-70px) translateY(10px); }
+  .preview-fan img.p3{ transform:rotate(8deg) translateX(70px) translateY(10px); }
+}
+@media (max-width:560px){
+  section{ padding:56px 0; }
+  .who-grid{ grid-template-columns:1fr 1fr; }
+  .footer-top{ flex-direction:column; }
+  .price-new{ font-size:2rem; }
+  .pricing-card{ padding:36px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="logo" aria-label="AI For Life And Work home">
+      <!-- Logo mark: two overlapping circles (blue + mint) + coral dot -->
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="24" r="14" fill="#4B4EFC" opacity="0.9"/>
+        <circle cx="30" cy="24" r="14" fill="#2FE6C2" opacity="0.85"/>
+        <circle cx="33" cy="13" r="4" fill="#FF6F59"/>
+      </svg>
+      <span>AI For Life And Work</span>
+    </a>
+    <a href="<!-- SHOPIFY_CHECKOUT_URL -->" class="btn btn-primary header-cta">Get the Guide</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy reveal">
+        <span class="badge">2026 EDITION</span>
+        <h1>AI Skills Guide</h1>
+        <p class="subhead">Learn to use AI in your everyday life and in your business</p>
+        <p class="desc">A practical, advanced guide organized by real goals and topics — prompting frameworks, privacy basics, automation, AI agents, and real-world case studies.</p>
+        <div class="hero-cta">
+          <div class="price-row" style="justify-content:flex-start;">
+            <span class="price-old">$27</span>
+          </div>
+          <a href="<!-- SHOPIFY_CHECKOUT_URL -->" class="btn btn-primary">Get the Guide — $14.90</a>
+          <p class="micro-note">23 pages · PDF · Instant Download</p>
+        </div>
+      </div>
+      <div class="hero-image reveal">
+        <img src="img/cover.png" alt="AI Skills Guide PDF cover" loading="lazy" width="380" height="490">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE PROBLEM ============ -->
+  <section class="problem">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Not Just Another Prompt List</h2>
+        <p>Most AI guides give you prompts and hope for the best. This one gives you the full path.</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card muted reveal">
+          <h3>Generic Guides</h3>
+          <ul class="compare-list">
+            <li><span class="mark">✗</span> A wall of prompts with no context</li>
+            <li><span class="mark">✗</span> Assumes you already picked a tool</li>
+            <li><span class="mark">✗</span> No setup instructions</li>
+            <li><span class="mark">✗</span> Generic examples that don't map to real goals</li>
+            <li><span class="mark">✗</span> One-size-fits-all, written for nobody in particular</li>
+          </ul>
+        </div>
+        <div class="compare-card dark reveal">
+          <h3>AI Skills Guide</h3>
+          <ul class="compare-list">
+            <li><span class="mark">✓</span> Organized by real-life goal, not tool type</li>
+            <li><span class="mark">✓</span> Tells you exactly which tool to use, and why</li>
+            <li><span class="mark">✓</span> Step-by-step activation for every tool</li>
+            <li><span class="mark">✓</span> Real case studies showing the prompt in context</li>
+            <li><span class="mark">✓</span> Built for beginners and busy professionals alike</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHAT'S INSIDE ============ -->
+  <section class="whats-inside">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>What's Inside</h2>
+        <p>9 sections, organized by real-life goal — not by tool</p>
+      </div>
+      <div class="toc-grid">
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--clarity-blue);">1</div>
+          <div>
+            <h4>The Basics</h4>
+            <p>How to talk to AI, the R.A.C.E. framework</p>
+          </div>
+        </div>
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--fresh-mint);">2</div>
+          <div>
+            <h4>AI in Personal Life</h4>
+            <p>Organization, home, learning, creativity</p>
+          </div>
+        </div>
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--human-coral);">3</div>
+          <div>
+            <h4>AI in Your Business</h4>
+            <p>Clients, content, visuals, video, automation</p>
+          </div>
+        </div>
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--clarity-blue);">4</div>
+          <div>
+            <h4>Job Search &amp; Branding</h4>
+            <p>CV, interviews, LinkedIn</p>
+          </div>
+        </div>
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--fresh-mint);">5</div>
+          <div>
+            <h4>Mobile AI Apps</h4>
+            <p>What to install and how to set it up</p>
+          </div>
+        </div>
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--human-coral);">6</div>
+          <div>
+            <h4>Cheat Sheet</h4>
+            <p>Which tool for which goal, at a glance</p>
+          </div>
+        </div>
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--clarity-blue);">7</div>
+          <div>
+            <h4>Know Your AI Assistants</h4>
+            <p>Claude, ChatGPT, Gemini &amp; more compared</p>
+          </div>
+        </div>
+        <div class="toc-card reveal">
+          <div class="toc-num" style="background:var(--fresh-mint);">8</div>
+          <div>
+            <h4>Ready-to-Use Prompts</h4>
+            <p>Copywriting, meetings, fact-checking</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. INSIDE PREVIEW ============ -->
+  <section class="inside-preview">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>A Look Inside</h2>
+        <p>Real pages from the 23-page PDF guide</p>
+      </div>
+      <div class="preview-fan reveal">
+        <img class="p1" src="img/preview-1.png" alt="AI Skills Guide preview page 1" loading="lazy" width="220" height="290">
+        <img class="p2" src="img/preview-2.png" alt="AI Skills Guide preview page 2" loading="lazy" width="220" height="290">
+        <img class="p3" src="img/preview-3.png" alt="AI Skills Guide preview page 3" loading="lazy" width="220" height="290">
+      </div>
+      <div class="preview-badges reveal">
+        <span class="pill">Real Tool Setup</span>
+        <span class="pill">Case Studies</span>
+        <span class="pill">Ready-to-Use Prompts</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. WHO THIS IS FOR ============ -->
+  <section class="who-for">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Who This Is For</h2>
+      </div>
+      <div class="who-grid">
+        <div class="who-card reveal">
+          <div class="icon"></div>
+          <h4>Complete Beginners</h4>
+        </div>
+        <div class="who-card reveal">
+          <div class="icon"></div>
+          <h4>Freelancers &amp; Small Business Owners</h4>
+        </div>
+        <div class="who-card reveal">
+          <div class="icon"></div>
+          <h4>Anyone Optimizing Their Personal Life</h4>
+        </div>
+        <div class="who-card reveal">
+          <div class="icon"></div>
+          <h4>Already Tried ChatGPT But Want More</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. PRICING / FINAL CTA ============ -->
+  <section class="pricing-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Get Your Copy Today</h2>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="price-row">
+          <span class="price-old">$27</span>
+          <span class="price-new">$14.90</span>
+        </div>
+        <ul class="include-list">
+          <li>23-page PDF guide</li>
+          <li>Instant digital download</li>
+          <li>Works on any device</li>
+          <li>Free updates if applicable</li>
+        </ul>
+        <a href="<!-- SHOPIFY_CHECKOUT_URL -->" class="btn btn-primary">Get the Guide Now</a>
+        <p class="micro-note">Secure payment · Instant download</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="AI For Life And Work home">
+          <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="24" r="14" fill="#4B4EFC" opacity="0.9"/>
+            <circle cx="30" cy="24" r="14" fill="#2FE6C2" opacity="0.85"/>
+            <circle cx="33" cy="13" r="4" fill="#FF6F59"/>
+          </svg>
+          <span>AI For Life And Work</span>
+        </a>
+        <p>The intelligence, made simple for life and work.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="year"></span> AI For Life And Work. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ==========================================================================
+// Footer year
+// ==========================================================================
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ==========================================================================
+// Scroll reveal animation (IntersectionObserver, light fade-in/slide-up)
+// ==========================================================================
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('is-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(function(el){ observer.observe(el); });
+})();
+</script>
+
+</body>
+</html>
