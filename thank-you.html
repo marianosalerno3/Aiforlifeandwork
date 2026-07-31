@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — AI Skills Guide</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --clarity-blue:#4B4EFC;
+  --fresh-mint:#2FE6C2;
+  --human-coral:#FF6F59;
+  --charcoal-ink:#1C1D2E;
+  --cloud-white:#FAFAFC;
+  --neutral-gray:#6B7080;
+  --font-heading:'Poppins', sans-serif;
+  --font-body:'Inter', sans-serif;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--cloud-white);
+  font-family:var(--font-body);
+  color:var(--charcoal-ink);
+  padding:24px;
+}
+.card{
+  max-width:480px;
+  width:100%;
+  background:#fff;
+  border-radius:20px;
+  padding:44px 36px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(28,29,46,0.12);
+}
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-family:var(--font-heading);
+  font-weight:700;
+  margin-bottom:24px;
+}
+.logo svg{ width:34px; height:34px; }
+h1{
+  font-family:var(--font-heading);
+  font-size:1.6rem;
+  margin:0 0 12px;
+}
+p{ color:var(--neutral-gray); line-height:1.6; margin:0 0 24px; }
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:var(--font-heading);
+  font-weight:600;
+  text-decoration:none;
+  color:#fff;
+  background:var(--human-coral);
+  padding:16px 32px;
+  border-radius:999px;
+  font-size:1rem;
+  box-shadow:0 8px 24px rgba(255,111,89,0.35);
+  transition:transform .15s ease;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn[aria-disabled="true"]{
+  pointer-events:none;
+  opacity:0.5;
+}
+.note{ font-size:.85rem; margin-top:20px; margin-bottom:0; }
+.state{ display:none; }
+.state.active{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="18" cy="24" r="14" fill="#4B4EFC" opacity="0.9"/>
+      <circle cx="30" cy="24" r="14" fill="#2FE6C2" opacity="0.85"/>
+      <circle cx="33" cy="13" r="4" fill="#FF6F59"/>
+    </svg>
+    <span>AI For Life And Work</span>
+  </div>
+
+  <div id="loading" class="state active">
+    <h1>Checking your order…</h1>
+    <p>One second while we confirm your payment.</p>
+  </div>
+
+  <div id="success" class="state">
+    <h1>Thank you for your purchase!</h1>
+    <p>Your AI Skills Guide is ready. We've also sent a copy of this link to your email.</p>
+    <a id="download-btn" class="btn" href="#">Download the Guide</a>
+    <p class="note">Instant download · PDF · Works on any device</p>
+  </div>
+
+  <div id="error" class="state">
+    <h1>We couldn't confirm this order</h1>
+    <p>If you completed a payment, check your email for the download link, or contact us for help.</p>
+    <a class="btn" href="/index.html">Back to the page</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var sessionId = params.get('session_id');
+  var loading = document.getElementById('loading');
+  var success = document.getElementById('success');
+  var error = document.getElementById('error');
+
+  function show(el){
+    [loading, success, error].forEach(function(e){ e.classList.remove('active'); });
+    el.classList.add('active');
+  }
+
+  if (!sessionId) {
+    show(error);
+    return;
+  }
+
+  document.getElementById('download-btn').href = '/api/download?session_id=' + encodeURIComponent(sessionId);
+  show(success);
+})();
+</script>
+
+</body>
+</html>

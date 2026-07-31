@@ -1,0 +1,11 @@
+{
+  "name": "ai-skills-guide-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page + Stripe checkout for the AI Skills Guide PDF",
+  "dependencies": {
+    "stripe": "^17.4.0",
+    "resend": "^4.0.1",
+    "raw-body": "^2.5.2"
+  }
+}

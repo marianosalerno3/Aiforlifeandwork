@@ -102,6 +102,10 @@ section{ padding:80px 0; }
   box-shadow:0 12px 28px rgba(255,111,89,0.45);
 }
 .btn-primary:active{ transform:translateY(0); }
+.btn[aria-disabled="true"]{
+  pointer-events:none;
+  opacity:0.7;
+}
 
 /* Price display */
 .price-row{
@@ -488,7 +492,7 @@ section{ padding:80px 0; }
       </svg>
       <span>AI For Life And Work</span>
     </a>
-    <a href="<!-- SHOPIFY_CHECKOUT_URL -->" class="btn btn-primary header-cta">Get the Guide</a>
+    <a href="#" data-checkout-btn class="btn btn-primary header-cta">Get the Guide</a>
   </div>
 </header>
 
@@ -506,7 +510,7 @@ section{ padding:80px 0; }
           <div class="price-row" style="justify-content:flex-start;">
             <span class="price-old">$27</span>
           </div>
-          <a href="<!-- SHOPIFY_CHECKOUT_URL -->" class="btn btn-primary">Get the Guide — $14.90</a>
+          <a href="#" data-checkout-btn class="btn btn-primary">Get the Guide — $14.90</a>
           <p class="micro-note">23 pages · PDF · Instant Download</p>
         </div>
       </div>
@@ -680,7 +684,7 @@ section{ padding:80px 0; }
           <li>Works on any device</li>
           <li>Free updates if applicable</li>
         </ul>
-        <a href="<!-- SHOPIFY_CHECKOUT_URL -->" class="btn btn-primary">Get the Guide Now</a>
+        <a href="#" data-checkout-btn class="btn btn-primary">Get the Guide Now</a>
         <p class="micro-note">Secure payment · Instant download</p>
       </div>
     </div>
@@ -720,6 +724,43 @@ section{ padding:80px 0; }
 // Footer year
 // ==========================================================================
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// ==========================================================================
+// Checkout — starts a Stripe Checkout Session and redirects to it
+// ==========================================================================
+(function(){
+  var buttons = document.querySelectorAll('[data-checkout-btn]');
+  buttons.forEach(function(btn){
+    btn.dataset.originalLabel = btn.textContent;
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+
+      buttons.forEach(function(b){
+        b.setAttribute('aria-disabled', 'true');
+        b.textContent = 'Loading…';
+      });
+
+      fetch('/api/create-checkout-session', { method: 'POST' })
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+          if (data.url) {
+            window.location.href = data.url;
+          } else {
+            throw new Error(data.error || 'Checkout unavailable');
+          }
+        })
+        .catch(function(err){
+          console.error(err);
+          buttons.forEach(function(b){
+            b.removeAttribute('aria-disabled');
+            b.textContent = b.dataset.originalLabel;
+          });
+          alert('Sorry, checkout is temporarily unavailable. Please try again in a moment.');
+        });
+    });
+  });
+})();
 
 // ==========================================================================
 // Scroll reveal animation (IntersectionObserver, light fade-in/slide-up)
