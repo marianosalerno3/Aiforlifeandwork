@@ -146,6 +146,23 @@ section{ padding:80px 0; }
 }
 
 /* ==========================================================================
+   PROMO BANNER
+   ========================================================================== */
+.promo-banner{
+  background:var(--clarity-blue);
+  color:#fff;
+  text-align:center;
+  padding:10px 24px;
+}
+.promo-banner p{
+  margin:0;
+  font-family:var(--font-heading);
+  font-weight:600;
+  font-size:.85rem;
+  letter-spacing:.01em;
+}
+
+/* ==========================================================================
    HEADER / LOGO
    ========================================================================== */
 .site-header{
@@ -473,6 +490,13 @@ section{ padding:80px 0; }
 .guide-price-row .price-old{ font-size:1rem; }
 .guide-price-row .price-new{ font-size:1.5rem; }
 .guide-body .btn{ width:100%; padding:14px 20px; font-size:.95rem; }
+.guide-body p.guide-savings{
+  color:var(--human-coral);
+  font-weight:600;
+  font-size:.82rem;
+  margin:-6px 0 0;
+  flex:0;
+}
 
 /* ==========================================================================
    FOOTER
@@ -549,6 +573,11 @@ section{ padding:80px 0; }
 </style>
 </head>
 <body>
+
+<!-- ============ PROMO BANNER ============ -->
+<div class="promo-banner">
+  <p>Launch pricing — all guides and the bundle are discounted through November 30, 2026.</p>
+</div>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header">
@@ -656,6 +685,7 @@ section{ padding:80px 0; }
               <span class="price-old">$44.70</span>
               <span class="price-new">$29.90</span>
             </div>
+            <p class="guide-savings">Save $14.80 — basically like getting one guide free.</p>
             <a href="#" data-checkout-btn data-product="bundle" class="btn btn-primary">Get the Bundle</a>
           </div>
         </div>
