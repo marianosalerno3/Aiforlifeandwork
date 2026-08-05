@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Missing session_id.' });
   }
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2025-03-31.basil' });
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId, {

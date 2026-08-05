@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
     return res.status(405).end('Method not allowed');
   }
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2025-03-31.basil' });
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const signature = req.headers['stripe-signature'];
   const rawBody = await getRawBody(req);
 

@@ -30,9 +30,11 @@ module.exports = async (req, res) => {
   }
 
   // optional_items on Checkout Sessions requires API version 2025-03-31 or
-  // later — pin it explicitly since stripe-node 17.x otherwise defaults to
-  // an older version that silently rejects the field.
+  // later — stripe-node 17.x otherwise defaults to an older version that
+  // silently rejects the field. Keep a plain client on the account's own
+  // default version as a safety net in case pinning ever causes trouble.
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2025-03-31.basil' });
+  const stripeDefault = new Stripe(process.env.STRIPE_SECRET_KEY);
   const origin = req.headers.origin || `https://${req.headers.host}`;
 
   // Cross-sell the other individual guides right on the Stripe Checkout
@@ -63,15 +65,13 @@ module.exports = async (req, res) => {
     try {
       session = await stripe.checkout.sessions.create(sessionParams);
     } catch (err) {
-      // Older pinned Stripe API versions may not support optional_items yet —
-      // fall back to a plain checkout rather than failing outright.
-      if (sessionParams.optional_items && /optional_items/i.test(err.message || '')) {
-        console.warn('optional_items unsupported on this Stripe API version, retrying without it:', err.message);
-        const { optional_items, ...fallbackParams } = sessionParams;
-        session = await stripe.checkout.sessions.create(fallbackParams);
-      } else {
-        throw err;
-      }
+      // Anything wrong with the pinned-version request (optional_items
+      // unsupported, the pinned version itself rejected, etc.) — fall back
+      // to the account's own default API version with a plain checkout
+      // rather than failing outright.
+      console.warn('Checkout session create failed on pinned API version, falling back:', err.message);
+      const { optional_items, ...fallbackParams } = sessionParams;
+      session = await stripeDefault.checkout.sessions.create(fallbackParams);
     }
 
     return res.status(200).json({ url: session.url });
