@@ -521,6 +521,8 @@ section{ padding:80px 0; }
 .cover-hospitality{ background:linear-gradient(135deg,var(--fresh-mint),#1fb598); }
 .cover-restaurants{ background:linear-gradient(135deg,var(--human-coral),#e2543d); }
 .cover-bundle{ background:linear-gradient(135deg,var(--charcoal-ink),#3a3c58); }
+.cover-bundle-hospitality{ background:linear-gradient(135deg,var(--clarity-blue),var(--fresh-mint)); }
+.cover-bundle-restaurants{ background:linear-gradient(135deg,var(--clarity-blue),var(--human-coral)); }
 .guide-body{
   padding:24px;
   display:flex;
@@ -541,6 +543,14 @@ section{ padding:80px 0; }
   margin:-6px 0 0;
   flex:0;
 }
+.guides-subhead{
+  text-align:center;
+  margin:0 0 24px;
+}
+.guides-subhead:not(:first-of-type){ margin-top:48px; }
+.guides-subhead h3{ font-size:1.15rem; margin-bottom:4px; }
+.guides-subhead p{ color:var(--neutral-gray); font-size:.92rem; margin:0; }
+.guides-grid-2{ max-width:760px; margin:0 auto; grid-template-columns:1fr 1fr; }
 
 /* ==========================================================================
    FOOTER
@@ -678,7 +688,11 @@ section{ padding:80px 0; }
         <h2>More Guides, Same Practical Approach</h2>
         <p>Industry-specific playbooks built the same way — real tools, real prompts, real setup steps.</p>
       </div>
-      <div class="guides-grid">
+
+      <div class="guides-subhead reveal">
+        <h3>Pick a specialized guide</h3>
+      </div>
+      <div class="guides-grid guides-grid-2">
 
         <div class="guide-card reveal">
           <div class="guide-cover cover-hospitality">
@@ -717,6 +731,58 @@ section{ padding:80px 0; }
               <span class="price-new">$14.90</span>
             </div>
             <a href="#" data-checkout-btn data-product="restaurants" class="btn btn-primary">Get This Guide</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="guides-subhead reveal">
+        <h3>Or save with a bundle</h3>
+        <p>Most people only need one sector — pair it with the Skills Guide and save.</p>
+      </div>
+      <div class="guides-grid">
+
+        <div class="guide-card reveal">
+          <span class="best-value-badge">Save 50%</span>
+          <div class="guide-cover cover-bundle-hospitality">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="24" r="14" fill="#fff" opacity="0.9"/>
+              <circle cx="30" cy="24" r="14" fill="#fff" opacity="0.55"/>
+              <circle cx="33" cy="13" r="4" fill="#1C1D2E"/>
+            </svg>
+            <span class="guide-eyebrow">Skills Guide + Hospitality</span>
+            <h3>Skills + Hospitality</h3>
+          </div>
+          <div class="guide-body">
+            <p>The general AI Skills Guide plus the full Hospitality Edition — for hosts and hoteliers who want both the fundamentals and the industry playbook.</p>
+            <div class="guide-price-row">
+              <span class="price-old">$29.80</span>
+              <span class="price-new">$14.90</span>
+            </div>
+            <p class="guide-savings">Save $14.90 — the Hospitality Guide is basically free.</p>
+            <a href="#" data-checkout-btn data-product="bundleHospitality" class="btn btn-primary">Get This Bundle</a>
+          </div>
+        </div>
+
+        <div class="guide-card reveal">
+          <span class="best-value-badge">Save 50%</span>
+          <div class="guide-cover cover-bundle-restaurants">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="24" r="14" fill="#fff" opacity="0.9"/>
+              <circle cx="30" cy="24" r="14" fill="#fff" opacity="0.55"/>
+              <circle cx="33" cy="13" r="4" fill="#1C1D2E"/>
+            </svg>
+            <span class="guide-eyebrow">Skills Guide + Restaurants</span>
+            <h3>Skills + Restaurants</h3>
+          </div>
+          <div class="guide-body">
+            <p>The general AI Skills Guide plus the full Restaurant Edition — for owners who want both the fundamentals and the industry playbook.</p>
+            <div class="guide-price-row">
+              <span class="price-old">$29.80</span>
+              <span class="price-new">$14.90</span>
+            </div>
+            <p class="guide-savings">Save $14.90 — the Restaurant Guide is basically free.</p>
+            <a href="#" data-checkout-btn data-product="bundleRestaurants" class="btn btn-primary">Get This Bundle</a>
           </div>
         </div>
 

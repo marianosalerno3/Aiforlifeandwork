@@ -33,10 +33,10 @@ module.exports = async (req, res) => {
   const origin = req.headers.origin || `https://${req.headers.host}`;
 
   // Cross-sell the other individual guides right on the Stripe Checkout
-  // page itself, via Stripe's native "optional items" feature — the bundle
-  // already includes everything, so it never offers optional items.
+  // page itself, via Stripe's native "optional items" feature — any bundle
+  // already includes multiple guides, so bundles never offer optional items.
   const optionalItems = [];
-  if (productKey !== 'bundle') {
+  if (!product.includes) {
     ['skills', 'hospitality', 'restaurants'].forEach((key) => {
       if (key === productKey) return;
       const otherPriceId = process.env[PRODUCTS[key].priceEnv];
