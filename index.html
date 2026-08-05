@@ -406,6 +406,75 @@ section{ padding:80px 0; }
 .pricing-card .btn-primary{ width:100%; }
 
 /* ==========================================================================
+   MORE GUIDES — cross-sell cards + bundle
+   ========================================================================== */
+.guides-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:24px;
+  align-items:stretch;
+}
+.guide-card{
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-soft);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.guide-card.featured{ border:2px solid var(--human-coral); }
+.best-value-badge{
+  position:absolute;
+  top:14px;
+  right:14px;
+  background:var(--human-coral);
+  color:#fff;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border-radius:999px;
+  z-index:2;
+}
+.guide-cover{
+  padding:32px 24px;
+  color:#fff;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.guide-cover svg{ width:30px; height:30px; }
+.guide-eyebrow{
+  font-size:.68rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:600;
+  opacity:.85;
+}
+.guide-cover h3{ font-size:1.35rem; margin:0; color:#fff; }
+.cover-skills{ background:linear-gradient(135deg,var(--clarity-blue),#3638c9); }
+.cover-hospitality{ background:linear-gradient(135deg,var(--fresh-mint),#1fb598); }
+.cover-restaurants{ background:linear-gradient(135deg,var(--human-coral),#e2543d); }
+.cover-bundle{ background:linear-gradient(135deg,var(--charcoal-ink),#3a3c58); }
+.guide-body{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  gap:12px;
+  text-align:center;
+}
+.guide-body p{ color:var(--neutral-gray); font-size:.92rem; margin:0; flex:1; }
+.guide-price-row{ display:flex; align-items:baseline; justify-content:center; gap:8px; }
+.guide-price-row .price-old{ font-size:1rem; }
+.guide-price-row .price-new{ font-size:1.5rem; }
+.guide-body .btn{ width:100%; padding:14px 20px; font-size:.95rem; }
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 .site-footer{
@@ -464,6 +533,7 @@ section{ padding:80px 0; }
   .compare-grid{ grid-template-columns:1fr; }
   .toc-grid{ grid-template-columns:1fr; }
   .who-grid{ grid-template-columns:1fr 1fr; }
+  .guides-grid{ grid-template-columns:1fr; }
   .preview-fan{ min-height:300px; }
   .preview-fan img{ width:150px; }
   .preview-fan img.p1{ transform:rotate(-8deg) translateX(-70px) translateY(10px); }
@@ -492,7 +562,7 @@ section{ padding:80px 0; }
       </svg>
       <span>AI For Life And Work</span>
     </a>
-    <a href="#" data-checkout-btn class="btn btn-primary header-cta">Get the Guide</a>
+    <a href="#" data-checkout-btn data-product="skills" class="btn btn-primary header-cta">Get the Guide</a>
   </div>
 </header>
 
@@ -510,7 +580,7 @@ section{ padding:80px 0; }
           <div class="price-row" style="justify-content:flex-start;">
             <span class="price-old">$27</span>
           </div>
-          <a href="#" data-checkout-btn class="btn btn-primary">Get the Guide — $14.90</a>
+          <a href="#" data-checkout-btn data-product="skills" class="btn btn-primary">Get the Guide — $14.90</a>
           <p class="micro-note">23 pages · PDF · Instant Download</p>
         </div>
       </div>
@@ -667,6 +737,80 @@ section{ padding:80px 0; }
     </div>
   </section>
 
+  <!-- ============ 5B. MORE GUIDES — cross-sell + bundle ============ -->
+  <section class="more-guides">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>More Guides, Same Practical Approach</h2>
+        <p>Industry-specific playbooks built the same way — real tools, real prompts, real setup steps.</p>
+      </div>
+      <div class="guides-grid">
+
+        <div class="guide-card reveal">
+          <div class="guide-cover cover-hospitality">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="24" r="14" fill="#fff" opacity="0.9"/>
+              <circle cx="30" cy="24" r="14" fill="#fff" opacity="0.55"/>
+              <circle cx="33" cy="13" r="4" fill="#1C1D2E"/>
+            </svg>
+            <span class="guide-eyebrow">AI Skills Guide · Hospitality Edition</span>
+            <h3>AI For Hospitality</h3>
+          </div>
+          <div class="guide-body">
+            <p>For independent hotels, B&amp;Bs, boutique inns, and short-term rental hosts. Guest messaging, listings, reviews, pricing research, and marketing.</p>
+            <div class="guide-price-row">
+              <span class="price-old">$27</span>
+              <span class="price-new">$14.90</span>
+            </div>
+            <a href="#" data-checkout-btn data-product="hospitality" class="btn btn-primary">Get This Guide</a>
+          </div>
+        </div>
+
+        <div class="guide-card reveal">
+          <div class="guide-cover cover-restaurants">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="24" r="14" fill="#fff" opacity="0.9"/>
+              <circle cx="30" cy="24" r="14" fill="#fff" opacity="0.55"/>
+              <circle cx="33" cy="13" r="4" fill="#1C1D2E"/>
+            </svg>
+            <span class="guide-eyebrow">AI Skills Guide · Restaurant Edition</span>
+            <h3>AI For Restaurants</h3>
+          </div>
+          <div class="guide-body">
+            <p>For independent restaurants, cafés, bars, and small hospitality groups. Menu writing, review responses, local SEO, social content, and staff training.</p>
+            <div class="guide-price-row">
+              <span class="price-old">$27</span>
+              <span class="price-new">$14.90</span>
+            </div>
+            <a href="#" data-checkout-btn data-product="restaurants" class="btn btn-primary">Get This Guide</a>
+          </div>
+        </div>
+
+        <div class="guide-card featured reveal">
+          <span class="best-value-badge">Best Value</span>
+          <div class="guide-cover cover-bundle">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="24" r="14" fill="#4B4EFC" opacity="0.9"/>
+              <circle cx="30" cy="24" r="14" fill="#2FE6C2" opacity="0.85"/>
+              <circle cx="33" cy="13" r="4" fill="#FF6F59"/>
+            </svg>
+            <span class="guide-eyebrow">All 3 Guides</span>
+            <h3>Complete Bundle</h3>
+          </div>
+          <div class="guide-body">
+            <p>Skills Guide + Hospitality Edition + Restaurant Edition — everything, at one discounted price.</p>
+            <div class="guide-price-row">
+              <span class="price-old">$44.70</span>
+              <span class="price-new">$29.90</span>
+            </div>
+            <a href="#" data-checkout-btn data-product="bundle" class="btn btn-primary">Get the Bundle</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 6. PRICING / FINAL CTA ============ -->
   <section class="pricing-section">
     <div class="container">
@@ -684,7 +828,7 @@ section{ padding:80px 0; }
           <li>Works on any device</li>
           <li>Free updates if applicable</li>
         </ul>
-        <a href="#" data-checkout-btn class="btn btn-primary">Get the Guide Now</a>
+        <a href="#" data-checkout-btn data-product="skills" class="btn btn-primary">Get the Guide Now</a>
         <p class="micro-note">Secure payment · Instant download</p>
       </div>
     </div>
@@ -741,7 +885,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
         b.textContent = 'Loading…';
       });
 
-      fetch('/api/create-checkout-session', { method: 'POST' })
+      fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product: btn.dataset.product || 'skills' }),
+      })
         .then(function(res){ return res.json(); })
         .then(function(data){
           if (data.url) {

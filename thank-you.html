@@ -80,6 +80,13 @@ p{ color:var(--neutral-gray); line-height:1.6; margin:0 0 24px; }
 .note{ font-size:.85rem; margin-top:20px; margin-bottom:0; }
 .state{ display:none; }
 .state.active{ display:block; }
+.download-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:8px;
+}
+.download-list .btn{ width:100%; }
 </style>
 </head>
 <body>
@@ -101,8 +108,8 @@ p{ color:var(--neutral-gray); line-height:1.6; margin:0 0 24px; }
 
   <div id="success" class="state">
     <h1>Thank you for your purchase!</h1>
-    <p>Your AI Skills Guide is ready. We've also sent a copy of this link to your email.</p>
-    <a id="download-btn" class="btn" href="#">Download the Guide</a>
+    <p id="success-copy">Your guide is ready. We've also sent a copy of this link to your email.</p>
+    <div id="download-list" class="download-list"></div>
     <p class="note">Instant download · PDF · Works on any device</p>
   </div>
 
@@ -131,8 +138,33 @@ p{ color:var(--neutral-gray); line-height:1.6; margin:0 0 24px; }
     return;
   }
 
-  document.getElementById('download-btn').href = '/api/download?session_id=' + encodeURIComponent(sessionId);
-  show(success);
+  fetch('/api/session-info?session_id=' + encodeURIComponent(sessionId))
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      if (!data.paid) {
+        show(error);
+        return;
+      }
+
+      var list = document.getElementById('download-list');
+      data.files.forEach(function(file){
+        var a = document.createElement('a');
+        a.className = 'btn';
+        a.href = '/api/download?session_id=' + encodeURIComponent(sessionId) + '&file=' + encodeURIComponent(file.key);
+        a.textContent = data.files.length > 1 ? 'Download: ' + file.name : 'Download the Guide';
+        list.appendChild(a);
+      });
+
+      if (data.files.length > 1) {
+        document.getElementById('success-copy').textContent = data.productName + ' is ready — download each guide below. We\'ve also sent copies of these links to your email.';
+      }
+
+      show(success);
+    })
+    .catch(function(err){
+      console.error(err);
+      show(error);
+    });
 })();
 </script>
 

@@ -1,8 +1,10 @@
-// Stripe webhook: on checkout.session.completed, emails the PDF download link.
-// Needs the raw request body to verify the Stripe signature, so body parsing is disabled.
+// Stripe webhook: on checkout.session.completed, emails the download link(s)
+// for whichever guide(s) were purchased. Needs the raw request body to
+// verify the Stripe signature, so body parsing is disabled.
 const Stripe = require('stripe');
 const getRawBody = require('raw-body');
 const { Resend } = require('resend');
+const { PRODUCTS } = require('../lib/products');
 
 module.exports.config = {
   api: { bodyParser: false },
@@ -30,7 +32,15 @@ module.exports = async (req, res) => {
     const session = event.data.object;
     const customerEmail = session.customer_details && session.customer_details.email;
     const origin = `https://${req.headers.host}`;
-    const downloadUrl = `${origin}/api/download?session_id=${session.id}`;
+
+    const productKey = (session.metadata && session.metadata.product) || 'skills';
+    const product = PRODUCTS[productKey];
+    const fileKeys = product && Array.isArray(product.includes) ? product.includes : [productKey];
+
+    const links = fileKeys.map(function (key) {
+      const url = `${origin}/api/download?session_id=${session.id}&file=${key}`;
+      return `<p><strong>${PRODUCTS[key].name}:</strong> <a href="${url}">${url}</a></p>`;
+    }).join('');
 
     if (customerEmail && process.env.RESEND_API_KEY && process.env.EMAIL_FROM) {
       try {
@@ -38,11 +48,11 @@ module.exports = async (req, res) => {
         await resend.emails.send({
           from: process.env.EMAIL_FROM,
           to: customerEmail,
-          subject: 'La tua AI Skills Guide è pronta',
+          subject: `La tua ${product ? product.name : 'guida'} è pronta`,
           html: `
             <p>Grazie per il tuo acquisto!</p>
-            <p>Puoi scaricare la tua copia della AI Skills Guide da qui:</p>
-            <p><a href="${downloadUrl}">${downloadUrl}</a></p>
+            <p>Puoi scaricare la tua copia da qui:</p>
+            ${links}
             <p>— AI For Life And Work</p>
           `,
         });
