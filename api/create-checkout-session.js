@@ -32,14 +32,44 @@ module.exports = async (req, res) => {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const origin = req.headers.origin || `https://${req.headers.host}`;
 
-  try {
-    const session = await stripe.checkout.sessions.create({
-      mode: 'payment',
-      line_items: [{ price: priceId, quantity: 1 }],
-      metadata: { product: productKey },
-      success_url: `${origin}/thank-you.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/index.html`,
+  // Cross-sell the other individual guides right on the Stripe Checkout
+  // page itself, via Stripe's native "optional items" feature — the bundle
+  // already includes everything, so it never offers optional items.
+  const optionalItems = [];
+  if (productKey !== 'bundle') {
+    ['skills', 'hospitality', 'restaurants'].forEach((key) => {
+      if (key === productKey) return;
+      const otherPriceId = process.env[PRODUCTS[key].priceEnv];
+      if (otherPriceId) optionalItems.push({ price: otherPriceId, quantity: 1 });
     });
+  }
+
+  const sessionParams = {
+    mode: 'payment',
+    line_items: [{ price: priceId, quantity: 1 }],
+    metadata: { product: productKey },
+    success_url: `${origin}/thank-you.html?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/index.html`,
+  };
+  if (optionalItems.length) {
+    sessionParams.optional_items = optionalItems;
+  }
+
+  try {
+    let session;
+    try {
+      session = await stripe.checkout.sessions.create(sessionParams);
+    } catch (err) {
+      // Older pinned Stripe API versions may not support optional_items yet —
+      // fall back to a plain checkout rather than failing outright.
+      if (sessionParams.optional_items && /optional_items/i.test(err.message || '')) {
+        console.warn('optional_items unsupported on this Stripe API version, retrying without it:', err.message);
+        const { optional_items, ...fallbackParams } = sessionParams;
+        session = await stripe.checkout.sessions.create(fallbackParams);
+      } else {
+        throw err;
+      }
+    }
 
     return res.status(200).json({ url: session.url });
   } catch (err) {

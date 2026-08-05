@@ -1,9 +1,9 @@
 // Verifies the Stripe Checkout Session was actually paid, then redirects
-// to the private PDF file for the requested guide. This is what makes the
-// download link safe to show/email — without a paid session (matching the
-// requested file) it refuses the request.
+// to the private PDF file for the requested guide. Access is granted based
+// on the session's real line items (base purchase + any cross-sell items
+// added at checkout), not just the product it was originally created for.
 const Stripe = require('stripe');
-const { PRODUCTS } = require('../lib/products');
+const { PRODUCTS, resolveGrantedFiles } = require('../lib/products');
 
 module.exports = async (req, res) => {
   const sessionId = req.query.session_id;
@@ -26,19 +26,18 @@ module.exports = async (req, res) => {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
   try {
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+      expand: ['line_items'],
+    });
 
     if (session.payment_status !== 'paid') {
       return res.status(403).send('Payment not found or not completed.');
     }
 
-    const purchasedProduct = (session.metadata && session.metadata.product) || 'skills';
-    const purchasedEntry = PRODUCTS[purchasedProduct];
-    const grantsAccess =
-      purchasedProduct === requestedFile ||
-      (purchasedEntry && Array.isArray(purchasedEntry.includes) && purchasedEntry.includes.includes(requestedFile));
+    const priceIds = session.line_items.data.map((item) => item.price && item.price.id).filter(Boolean);
+    const grantedFiles = resolveGrantedFiles(priceIds);
 
-    if (!grantsAccess) {
+    if (!grantedFiles.includes(requestedFile)) {
       return res.status(403).send('This session does not include that guide.');
     }
 

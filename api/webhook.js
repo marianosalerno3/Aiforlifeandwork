@@ -1,10 +1,11 @@
 // Stripe webhook: on checkout.session.completed, emails the download link(s)
-// for whichever guide(s) were purchased. Needs the raw request body to
-// verify the Stripe signature, so body parsing is disabled.
+// for whichever guide(s) were purchased — base item plus any cross-sell
+// items added at checkout. Needs the raw request body to verify the Stripe
+// signature, so body parsing is disabled.
 const Stripe = require('stripe');
 const getRawBody = require('raw-body');
 const { Resend } = require('resend');
-const { PRODUCTS } = require('../lib/products');
+const { PRODUCTS, resolveGrantedFiles } = require('../lib/products');
 
 module.exports.config = {
   api: { bodyParser: false },
@@ -33,22 +34,26 @@ module.exports = async (req, res) => {
     const customerEmail = session.customer_details && session.customer_details.email;
     const origin = `https://${req.headers.host}`;
 
-    const productKey = (session.metadata && session.metadata.product) || 'skills';
-    const product = PRODUCTS[productKey];
-    const fileKeys = product && Array.isArray(product.includes) ? product.includes : [productKey];
+    try {
+      const lineItems = await stripe.checkout.sessions.listLineItems(session.id, { limit: 10 });
+      const priceIds = lineItems.data.map((item) => item.price && item.price.id).filter(Boolean);
+      const fileKeys = resolveGrantedFiles(priceIds);
 
-    const links = fileKeys.map(function (key) {
-      const url = `${origin}/api/download?session_id=${session.id}&file=${key}`;
-      return `<p><strong>${PRODUCTS[key].name}:</strong> <a href="${url}">${url}</a></p>`;
-    }).join('');
+      const links = fileKeys.map((key) => {
+        const url = `${origin}/api/download?session_id=${session.id}&file=${key}`;
+        return `<p><strong>${PRODUCTS[key].name}:</strong> <a href="${url}">${url}</a></p>`;
+      }).join('');
 
-    if (customerEmail && process.env.RESEND_API_KEY && process.env.EMAIL_FROM) {
-      try {
+      const subject = fileKeys.length > 1
+        ? 'Le tue guide sono pronte'
+        : `La tua ${PRODUCTS[fileKeys[0]] ? PRODUCTS[fileKeys[0]].name : 'guida'} è pronta`;
+
+      if (customerEmail && process.env.RESEND_API_KEY && process.env.EMAIL_FROM && fileKeys.length) {
         const resend = new Resend(process.env.RESEND_API_KEY);
         await resend.emails.send({
           from: process.env.EMAIL_FROM,
           to: customerEmail,
-          subject: `La tua ${product ? product.name : 'guida'} è pronta`,
+          subject,
           html: `
             <p>Grazie per il tuo acquisto!</p>
             <p>Puoi scaricare la tua copia da qui:</p>
@@ -56,9 +61,9 @@ module.exports = async (req, res) => {
             <p>— AI For Life And Work</p>
           `,
         });
-      } catch (err) {
-        console.error('Resend email error:', err);
       }
+    } catch (err) {
+      console.error('webhook processing error:', err);
     }
   }
 
