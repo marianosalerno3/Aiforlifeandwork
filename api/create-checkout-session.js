@@ -29,7 +29,10 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: 'Checkout is not configured yet.' });
   }
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  // optional_items on Checkout Sessions requires API version 2025-03-31 or
+  // later — pin it explicitly since stripe-node 17.x otherwise defaults to
+  // an older version that silently rejects the field.
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2025-03-31.basil' });
   const origin = req.headers.origin || `https://${req.headers.host}`;
 
   // Cross-sell the other individual guides right on the Stripe Checkout

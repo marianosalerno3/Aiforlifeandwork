@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
     return res.status(500).send('Download is not configured yet.');
   }
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2025-03-31.basil' });
 
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId, {
