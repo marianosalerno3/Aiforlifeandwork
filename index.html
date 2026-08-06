@@ -432,16 +432,23 @@ section{ padding:80px 0; }
   color:#fff;
 }
 .pricing-section .section-head p{ color:rgba(255,255,255,0.65); }
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  align-items:stretch;
+}
 .pricing-card{
-  max-width:460px;
-  margin:0 auto;
   background:#fff;
   color:var(--charcoal-ink);
   border-radius:20px;
   padding:44px 40px;
   text-align:center;
   box-shadow:0 24px 60px rgba(0,0,0,0.35);
+  display:flex;
+  flex-direction:column;
 }
+.pricing-card h3{ font-size:1.25rem; margin-bottom:20px; }
 .pricing-card .price-new{ color:var(--charcoal-ink); }
 .include-list{
   list-style:none;
@@ -451,6 +458,7 @@ section{ padding:80px 0; }
   display:flex;
   flex-direction:column;
   gap:12px;
+  flex:1;
 }
 .include-list li{
   display:flex;
@@ -625,6 +633,7 @@ section{ padding:80px 0; }
   .toc-grid{ grid-template-columns:1fr; }
   .who-grid{ grid-template-columns:1fr 1fr; }
   .guides-grid{ grid-template-columns:1fr; }
+  .pricing-grid{ grid-template-columns:1fr; }
   .preview-fan{ min-height:300px; }
   .preview-fan img{ width:150px; }
   .preview-fan img.p1{ transform:rotate(-8deg) translateX(-70px) translateY(10px); }
@@ -977,22 +986,60 @@ section{ padding:80px 0; }
     <div class="container">
       <div class="section-head reveal">
         <h2>Get Your Copy Today</h2>
+        <p>Pick the guide that fits — or bundle and save.</p>
       </div>
-      <div class="pricing-card reveal">
-        <div class="price-row">
-          <span class="price-old">$27</span>
-          <span class="price-new">$14.90</span>
+      <div class="pricing-grid">
+
+        <div class="pricing-card reveal">
+          <h3>AI Skills Guide</h3>
+          <div class="price-row">
+            <span class="price-old">$27</span>
+            <span class="price-new">$14.90</span>
+          </div>
+          <ul class="include-list">
+            <li>23-page PDF guide</li>
+            <li>Instant digital download</li>
+            <li>Works on any device</li>
+            <li>Free updates if applicable</li>
+          </ul>
+          <a href="#" data-checkout-btn data-product="skills" class="btn btn-primary">Get the Guide Now</a>
+          <p class="micro-note">Secure payment · Instant download</p>
         </div>
-        <ul class="include-list">
-          <li>23-page PDF guide</li>
-          <li>Instant digital download</li>
-          <li>Works on any device</li>
-          <li>Free updates if applicable</li>
-        </ul>
-        <a href="#" data-checkout-btn data-product="skills" class="btn btn-primary">Get the Guide Now</a>
-        <p class="micro-note">Secure payment · Instant download</p>
+
+        <div class="pricing-card reveal">
+          <h3>AI For Hospitality</h3>
+          <div class="price-row">
+            <span class="price-old">$27</span>
+            <span class="price-new">$14.90</span>
+          </div>
+          <ul class="include-list">
+            <li>21-page PDF playbook</li>
+            <li>Guest messaging, listings &amp; reviews</li>
+            <li>Instant digital download</li>
+            <li>Works on any device</li>
+          </ul>
+          <a href="#" data-checkout-btn data-product="hospitality" class="btn btn-primary">Get the Guide Now</a>
+          <p class="micro-note">Secure payment · Instant download</p>
+        </div>
+
+        <div class="pricing-card reveal">
+          <h3>AI For Restaurants</h3>
+          <div class="price-row">
+            <span class="price-old">$27</span>
+            <span class="price-new">$14.90</span>
+          </div>
+          <ul class="include-list">
+            <li>22-page PDF playbook</li>
+            <li>Menu writing, reviews &amp; local SEO</li>
+            <li>Instant digital download</li>
+            <li>Works on any device</li>
+          </ul>
+          <a href="#" data-checkout-btn data-product="restaurants" class="btn btn-primary">Get the Guide Now</a>
+          <p class="micro-note">Secure payment · Instant download</p>
+        </div>
+
       </div>
-      <p class="pricing-recap reveal">Looking for something more specific? AI For Hospitality, AI For Restaurants, and money-saving bundles from $23.90 are also available — <a href="#more-guides">see all guides</a>.</p>
+      <p class="pricing-recap reveal">Want everything? <a href="#more-guides">Bundles start at $23.90</a> and save on more than one guide.</p>
     </div>
   </section>
 
